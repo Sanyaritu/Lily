@@ -1,0 +1,84 @@
+
+/* Love note */
+.love-note-container {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 10;
+  pointer-events: none;
+}
+
+.love-note {
+  width: 320px;
+  max-width: 80vw;
+  padding: 35px 25px;
+  box-sizing: border-box;
+  background: #fff1dc;
+  color: #743d45;
+  text-align: center;
+  border-radius: 3px;
+  box-shadow: 0 12px 45px rgba(0,0,0,0.45);
+  transform-origin: top center;
+  transform: perspective(800px) rotateX(-90deg) scaleY(0.2);
+  opacity: 0;
+  animation: unfold 3s ease forwards;
+  animation-delay: 2s;
+}
+
+.love-note::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 18px;
+  background: #f3d9bd;
+  transform-origin: top;
+  animation: flap 2s ease forwards;
+  animation-delay: 2.5s;
+}
+
+.love-note p {
+  font-family: Georgia, serif;
+  font-size: 21px;
+  line-height: 1.7;
+  font-style: italic;
+  margin: 10px 0;
+  opacity: 0;
+  animation: revealMessage 2s ease forwards;
+  animation-delay: 4.3s;
+}
+
+.love-note .heart {
+  display: block;
+  font-size: 24px;
+  margin-top: 15px;
+  opacity: 0;
+  animation: revealMessage 1.5s ease forwards;
+  animation-delay: 5.5s;
+}
+
+@keyframes unfold {
+  0% {
+    transform: perspective(800px) rotateX(-90deg) scaleY(0.2);
+    opacity: 0;
+  }
+  100% {
+    transform: perspective(800px) rotateX(0deg) scaleY(1);
+    opacity: 1;
+  }
+}
+
+@keyframes flap {
+  to {
+    transform: rotateX(180deg);
+  }
+}
+
+@keyframes revealMessage {
+  to {
+    opacity: 1;
+  }
+}
